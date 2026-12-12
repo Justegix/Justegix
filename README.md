@@ -96,3 +96,15 @@ Pakai dengan `/humanizer` lalu tempel teksnya, atau minta saja "humanize teks in
 [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (commit 64d38bd) — 53 skill marketing disalin ke `.claude/skills/`: CRO, copywriting, SEO & AI SEO, ads, analytics, email, pricing, launch, dll. Lisensi MIT di `.claude/skills/MARKETINGSKILLS-LICENSE.txt`.
 
 Mulai dengan skill **product-marketing** — skill lain membacanya dulu untuk memahami produk, audiens, dan positioning. Beberapa skill punya skrip Node/Python opsional di folder `scripts/`.
+
+## OpenMontage
+
+[OpenMontage](https://github.com/OpenMontageInc/OpenMontage) (commit 816c0f8, lisensi AGPLv3) ada di folder `OpenMontage/` — sistem produksi video berbasis agen AI (pipeline, 165+ tool, Remotion, HyperFrames, TTS Piper).
+
+Setup sekali (butuh Python 3.10+, Node 22+, FFmpeg):
+
+```bash
+cd OpenMontage && make setup
+```
+
+Lalu buka folder `OpenMontage/` di Claude Code dan minta, misalnya: *"Buat video explainer animasi 60 detik tentang cara kerja neural network"*. Isi API key opsional di `OpenMontage/.env` (dibuat otomatis dari `.env.example`). Panduan agen: `OpenMontage/AGENT_GUIDE.md`.
