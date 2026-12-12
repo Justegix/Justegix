@@ -52,3 +52,29 @@ npx hyperframes render            # render ke MP4
 ```
 
 Render butuh Chrome/Chromium dan FFmpeg di mesin.
+
+## Whisper
+
+[OpenAI Whisper](https://github.com/openai/whisper) (MIT) — ubah suara di audio/video jadi teks dan subtitle. Mendukung bahasa Indonesia. Butuh Python 3 dan FFmpeg.
+
+Pasang sekali (unduhan PyTorch cukup besar, beberapa GB):
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
+
+Transkripsi:
+
+```bash
+.venv/bin/python scripts/transcribe.py rekaman.mp3 --language id
+```
+
+Hasilnya di folder `transcripts/`: `.txt`, `.srt`, `.vtt`, `.json`, dan `<nama>.words.json` (waktu per kata). Model diunduh otomatis saat pertama dipakai; pilih dengan `--model` (`tiny`, `base`, `small` (default), `medium`, `large-v3`, `turbo`) — makin besar makin akurat tapi makin lambat.
+
+Untuk subtitle video HyperFrames, impor waktu per katanya ke proyek:
+
+```bash
+npx hyperframes transcribe transcripts/rekaman.words.json --dir my-video
+```
+
+HyperFrames juga punya Whisper bawaan (`npx hyperframes transcribe rekaman.mp3`), tapi modelnya diunduh dari huggingface.co.
