@@ -37,3 +37,9 @@ import * as THREE from 'three';
 - Hook di `.claude/settings.json` — detector desain otomatis setelah Edit/Write file UI dan saat Stop
 
 Mulai dengan `/impeccable init` (menulis `PRODUCT.md`). Engine biner diunduh sekali dari GitHub releases ke `~/.impeccable/bin/`. Perbarui dengan `npx impeccable update`.
+
+## Humanizer
+
+[Humanizer](https://github.com/blader/humanizer) (v4.0.0, commit a32f244, lisensi MIT) terpasang di `.claude/skills/humanizer/`. Skill ini menulis ulang teks yang terdengar seperti buatan AI supaya terdengar seperti tulisan manusia, tanpa mengubah isinya (26 pola, berdasarkan panduan Wikipedia "Signs of AI writing").
+
+Pakai dengan `/humanizer` lalu tempel teksnya, atau minta saja "humanize teks ini".
