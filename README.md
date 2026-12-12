@@ -90,3 +90,9 @@ HyperFrames juga punya Whisper bawaan (`npx hyperframes transcribe rekaman.mp3`)
 [Humanizer](https://github.com/blader/humanizer) (v4.0.0, commit a32f244, lisensi MIT) terpasang di `.claude/skills/humanizer/`. Skill ini menulis ulang teks yang terdengar seperti buatan AI supaya terdengar seperti tulisan manusia, tanpa mengubah isinya (26 pola, berdasarkan panduan Wikipedia "Signs of AI writing").
 
 Pakai dengan `/humanizer` lalu tempel teksnya, atau minta saja "humanize teks ini".
+
+## Marketing Skills
+
+[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (commit 64d38bd) — 53 skill marketing disalin ke `.claude/skills/`: CRO, copywriting, SEO & AI SEO, ads, analytics, email, pricing, launch, dll. Lisensi MIT di `.claude/skills/MARKETINGSKILLS-LICENSE.txt`.
+
+Mulai dengan skill **product-marketing** — skill lain membacanya dulu untuk memahami produk, audiens, dan positioning. Beberapa skill punya skrip Node/Python opsional di folder `scripts/`.
