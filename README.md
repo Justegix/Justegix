@@ -69,6 +69,12 @@ Transkripsi:
 .venv/bin/python scripts/transcribe.py rekaman.mp3 --language id
 ```
 
+Bahasa Indonesia sudah termasuk di model Whisper, tidak perlu dipasang terpisah. Selalu beri `--language id`, dan untuk nama atau istilah yang tidak umum tambahkan `--prompt` agar ejaannya benar (tanpa ini, "Justegix" bisa terbaca "duksa geeks"):
+
+```bash
+.venv/bin/python scripts/transcribe.py rekaman.mp3 --language id --prompt "Justegix, HyperFrames"
+```
+
 Hasilnya di folder `transcripts/`: `.txt`, `.srt`, `.vtt`, `.json`, dan `<nama>.words.json` (waktu per kata). Model diunduh otomatis saat pertama dipakai; pilih dengan `--model` (`tiny`, `base`, `small` (default), `medium`, `large-v3`, `turbo`) — makin besar makin akurat tapi makin lambat.
 
 Untuk subtitle video HyperFrames, impor waktu per katanya ke proyek:
