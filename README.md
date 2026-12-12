@@ -16,3 +16,13 @@ Disalin dari [anthropics/skills](https://github.com/anthropics/skills) (commit c
 ## Claude Code plugin
 
 `.claude/settings.json` mengaktifkan plugin [Ponytail](https://github.com/DietrichGebert/ponytail) (mode "lazy senior dev": solusi paling sederhana yang tetap benar). Claude Code memasangnya otomatis dari GitHub saat repo ini dibuka.
+
+## Impeccable
+
+[Impeccable](https://github.com/pbakaus/impeccable) (commit b1f13fb) terpasang untuk Claude Code:
+
+- `.claude/skills/impeccable/` — skill `/impeccable` (24 perintah: `init`, `critique`, `audit`, `polish`, `bolder`, `quieter`, `live`, dll.)
+- `.claude/agents/impeccable-*.md` — subagent pendukung
+- Hook di `.claude/settings.json` — detector desain otomatis setelah Edit/Write file UI dan saat Stop
+
+Mulai dengan `/impeccable init` (menulis `PRODUCT.md`). Engine biner diunduh sekali dari GitHub releases ke `~/.impeccable/bin/`. Perbarui dengan `npx impeccable update`.
