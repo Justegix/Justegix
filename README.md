@@ -38,6 +38,59 @@ import * as THREE from 'three';
 
 Mulai dengan `/impeccable init` (menulis `PRODUCT.md`). Engine biner diunduh sekali dari GitHub releases ke `~/.impeccable/bin/`. Perbarui dengan `npx impeccable update`.
 
+## HyperFrames
+
+[HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen, Apache 2.0) — tulis HTML, render jadi video MP4/WebM.
+
+- **Plugin Claude Code** — `.claude/settings.json` mendaftarkan marketplace `heygen-com/hyperframes` dan mengaktifkan `hyperframes@hyperframes`, jadi skill-nya (`/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`, `/media-use`, `/reverse-any-video`, `/style-sampling`, `/slideshow`, `/figma`, `/remotion-to-hyperframes`) terpasang otomatis saat repo dibuka.
+- **CLI** — `hyperframes` ada di `devDependencies` (butuh Node ≥ 22.19). Setelah `npm install`:
+
+```bash
+npx hyperframes init my-video     # buat proyek komposisi baru
+npx hyperframes preview           # buka studio preview
+npx hyperframes render            # render ke MP4
+```
+
+Render butuh Chrome/Chromium dan FFmpeg di mesin.
+
+## Whisper
+
+[OpenAI Whisper](https://github.com/openai/whisper) (MIT) — ubah suara di audio/video jadi teks dan subtitle. Mendukung bahasa Indonesia. Butuh Python 3 dan FFmpeg.
+
+Pasang sekali (unduhan PyTorch cukup besar, beberapa GB):
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
+
+Transkripsi:
+
+```bash
+.venv/bin/python scripts/transcribe.py rekaman.mp3 --language id
+```
+
+Bahasa Indonesia sudah termasuk di model Whisper, tidak perlu dipasang terpisah. Selalu beri `--language id`, dan untuk nama atau istilah yang tidak umum tambahkan `--prompt` agar ejaannya benar (tanpa ini, "Justegix" bisa terbaca "duksa geeks"):
+
+```bash
+.venv/bin/python scripts/transcribe.py rekaman.mp3 --language id --prompt "Justegix, HyperFrames"
+```
+
+Hasilnya di folder `transcripts/`: `.txt`, `.srt`, `.vtt`, `.json`, dan `<nama>.words.json` (waktu per kata). Model diunduh otomatis saat pertama dipakai; pilih dengan `--model` (`tiny`, `base`, `small` (default), `medium`, `large-v3`, `turbo`) — makin besar makin akurat tapi makin lambat.
+
+Untuk subtitle video HyperFrames, impor waktu per katanya ke proyek:
+
+```bash
+npx hyperframes transcribe transcripts/rekaman.words.json --dir my-video
+```
+
+HyperFrames juga punya Whisper bawaan (`npx hyperframes transcribe rekaman.mp3`), tapi modelnya diunduh dari huggingface.co.
+
+## Humanizer
+
+[Humanizer](https://github.com/blader/humanizer) (v4.0.0, commit a32f244, lisensi MIT) terpasang di `.claude/skills/humanizer/`. Skill ini menulis ulang teks yang terdengar seperti buatan AI supaya terdengar seperti tulisan manusia, tanpa mengubah isinya (26 pola, berdasarkan panduan Wikipedia "Signs of AI writing").
+
+Pakai dengan `/humanizer` lalu tempel teksnya, atau minta saja "humanize teks ini".
+
 ## Marketing Skills
 
 [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (commit 64d38bd) — 53 skill marketing disalin ke `.claude/skills/`: CRO, copywriting, SEO & AI SEO, ads, analytics, email, pricing, launch, dll. Lisensi MIT di `.claude/skills/MARKETINGSKILLS-LICENSE.txt`.
