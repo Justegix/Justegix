@@ -12,3 +12,7 @@ Folder `.claude/skills/` berisi skill desain & visual yang otomatis dimuat Claud
 - **brand-guidelines** — contoh gaya brand Anthropic
 
 Disalin dari [anthropics/skills](https://github.com/anthropics/skills) (commit c82f95b). Lisensi masing-masing skill ada di `LICENSE.txt` di foldernya.
+
+## Claude Code plugin
+
+`.claude/settings.json` mengaktifkan plugin [Ponytail](https://github.com/DietrichGebert/ponytail) (mode "lazy senior dev": solusi paling sederhana yang tetap benar). Claude Code memasangnya otomatis dari GitHub saat repo ini dibuka.
