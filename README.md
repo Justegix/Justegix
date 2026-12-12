@@ -84,3 +84,9 @@ npx hyperframes transcribe transcripts/rekaman.words.json --dir my-video
 ```
 
 HyperFrames juga punya Whisper bawaan (`npx hyperframes transcribe rekaman.mp3`), tapi modelnya diunduh dari huggingface.co.
+
+## Humanizer
+
+[Humanizer](https://github.com/blader/humanizer) (v4.0.0, commit a32f244, lisensi MIT) terpasang di `.claude/skills/humanizer/`. Skill ini menulis ulang teks yang terdengar seperti buatan AI supaya terdengar seperti tulisan manusia, tanpa mengubah isinya (26 pola, berdasarkan panduan Wikipedia "Signs of AI writing").
+
+Pakai dengan `/humanizer` lalu tempel teksnya, atau minta saja "humanize teks ini".
