@@ -37,3 +37,18 @@ import * as THREE from 'three';
 - Hook di `.claude/settings.json` — detector desain otomatis setelah Edit/Write file UI dan saat Stop
 
 Mulai dengan `/impeccable init` (menulis `PRODUCT.md`). Engine biner diunduh sekali dari GitHub releases ke `~/.impeccable/bin/`. Perbarui dengan `npx impeccable update`.
+
+## HyperFrames
+
+[HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen, Apache 2.0) — tulis HTML, render jadi video MP4/WebM.
+
+- **Plugin Claude Code** — `.claude/settings.json` mendaftarkan marketplace `heygen-com/hyperframes` dan mengaktifkan `hyperframes@hyperframes`, jadi skill-nya (`/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`, `/media-use`, `/reverse-any-video`, `/style-sampling`, `/slideshow`, `/figma`, `/remotion-to-hyperframes`) terpasang otomatis saat repo dibuka.
+- **CLI** — `hyperframes` ada di `devDependencies` (butuh Node ≥ 22.19). Setelah `npm install`:
+
+```bash
+npx hyperframes init my-video     # buat proyek komposisi baru
+npx hyperframes preview           # buka studio preview
+npx hyperframes render            # render ke MP4
+```
+
+Render butuh Chrome/Chromium dan FFmpeg di mesin.
