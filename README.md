@@ -37,3 +37,9 @@ import * as THREE from 'three';
 - Hook di `.claude/settings.json` — detector desain otomatis setelah Edit/Write file UI dan saat Stop
 
 Mulai dengan `/impeccable init` (menulis `PRODUCT.md`). Engine biner diunduh sekali dari GitHub releases ke `~/.impeccable/bin/`. Perbarui dengan `npx impeccable update`.
+
+## Marketing Skills
+
+[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (commit 64d38bd) — 53 skill marketing disalin ke `.claude/skills/`: CRO, copywriting, SEO & AI SEO, ads, analytics, email, pricing, launch, dll. Lisensi MIT di `.claude/skills/MARKETINGSKILLS-LICENSE.txt`.
+
+Mulai dengan skill **product-marketing** — skill lain membacanya dulu untuk memahami produk, audiens, dan positioning. Beberapa skill punya skrip Node/Python opsional di folder `scripts/`.
