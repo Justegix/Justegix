@@ -15,7 +15,18 @@ Disalin dari [anthropics/skills](https://github.com/anthropics/skills) (commit c
 
 ## Claude Code plugin
 
-`.claude/settings.json` mengaktifkan plugin [Ponytail](https://github.com/DietrichGebert/ponytail) (mode "lazy senior dev": solusi paling sederhana yang tetap benar). Claude Code memasangnya otomatis dari GitHub saat repo ini dibuka.
+`.claude/settings.json` mengaktifkan dua plugin, yang dipasang otomatis oleh Claude Code dari GitHub saat repo ini dibuka:
+
+- [Ponytail](https://github.com/DietrichGebert/ponytail) — mode "lazy senior dev": solusi paling sederhana yang tetap benar.
+- [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — skill desain UI/UX: gaya, palet warna, pasangan font, chart, dan panduan per framework (termasuk Three.js). Skrip pencariannya butuh Python 3.
+
+## three.js
+
+`package.json` memasang [three.js](https://github.com/mrdoob/three.js) dari npm. Jalankan `npm install` sekali, lalu pakai di kode:
+
+```js
+import * as THREE from 'three';
+```
 
 ## Impeccable
 
