@@ -19,7 +19,7 @@ button,select,input{font:inherit;color:inherit}
 header.top{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
 .logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--gold-2),var(--gold-deco) 55%,var(--brown));display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:24px}
+.logo-mark{height:46px;width:auto;display:block}
 .logo-text{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1;letter-spacing:.5px}
 .logo-text small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:2.5px;color:var(--gold);font-weight:700;margin-top:3px}
 nav.main{display:flex;gap:6px;margin-left:auto}
