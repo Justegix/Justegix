@@ -204,3 +204,14 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-t
   .gallery div:nth-child(n+4){display:none}
   .hero{height:auto;padding-top:120px}
 }
+
+/* Admin */
+.admin{min-height:calc(100vh - 72px);padding-bottom:60px}
+.admin-login{display:grid;place-items:center;padding:80px 24px}
+.admin-login form{width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px}
+.admin-login h1{font-family:var(--serif);font-size:34px;margin:0 0 6px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--brown)}
+.field input,.field select,.field textarea{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:500;font-size:15px;background:#fff;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field small{font-weight:500;color:var(--muted)}
+.form-error{color:#A12B1F;font-size:14px;margin:0;font-weight:600}
