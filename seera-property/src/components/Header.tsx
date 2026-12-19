@@ -15,7 +15,7 @@ export function Header({ whatsapp }: { whatsapp: string }) {
           <Link href="/listings">Semua Listing</Link>
         </nav>
         <a className="btn btn-gold" href={waLink(whatsapp, GENERIC_MESSAGE)} target="_blank" rel="noopener">
-          <Icon name="wa" /> Hubungi Kami
+          <Icon name="wa" /> <span className="hide-sm">Hubungi Kami</span>
         </a>
       </div>
     </header>

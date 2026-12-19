@@ -196,6 +196,8 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-t
   footer .cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:620px){
+  .hide-sm{display:none}
+  header.top .btn{padding:11px 13px}
   .grid,.list-pane .grid,.why-grid,.amen{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr 1fr;grid-template-rows:240px 120px}
   .gallery div:first-child{grid-column:span 2;grid-row:auto}
