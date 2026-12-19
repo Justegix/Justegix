@@ -46,7 +46,7 @@ Semua layanan yang dipakai **gratis**: Supabase (database + foto), Cloudflare Wo
    |---|---|
    | `NEXT_PUBLIC_SUPABASE_URL` | Project URL dari Supabase |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | kunci anon / public |
-   | `NEXT_PUBLIC_WHATSAPP_NUMBER` | nomor WA Anda, misal `0812-3456-7890` |
+   | `NEXT_PUBLIC_WHATSAPP_NUMBER` | opsional — sudah otomatis `6283197181907`; isi hanya jika ingin ganti nomor |
 
    Nilai ini dimasukkan ke website saat build. Kalau Anda menggantinya nanti, jalankan build
    ulang (Deployments → Retry/Redeploy).
