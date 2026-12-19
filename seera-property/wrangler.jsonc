@@ -3,6 +3,9 @@
   "main": ".open-next/worker.js",
   "name": "seera-property",
   "compatibility_date": "2026-12-01",
+  // Public address seera-property.<account>.workers.dev; no per-version preview URLs.
+  "workers_dev": true,
+  "preview_urls": false,
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
