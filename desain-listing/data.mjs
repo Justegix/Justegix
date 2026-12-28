@@ -12,7 +12,7 @@ export default [
   { id: 'ubud', warna: '#1D5136', muda: '#DDEBDD', nama: 'Villa Ubud', tanda: 'Bisa nego',
     harga: [['Rp4 miliar', 'hak milik'], ['Rp3,5 miliar', 'sewa 25 tahun']],
     info: [['bed', '3 kamar tidur, kolam pribadi'], ['land', 'Tanah 150 m², bangunan 180 m²'], ['pin', '10 menit ke pusat Ubud']],
-    slot: 'Tampak depan + kolam' },
+    fokus: '50% 50%', catatan: 'Gambar 3D', slot: 'Tampak depan + kolam' },
   { id: 'silungan', warna: '#4F5A12', muda: '#EEEFC9', nama: 'Tanah Silungan', tanda: 'Tinggal 1 blok',
     harga: [['Rp650 juta', 'per are, bisa nego']],
     info: [['land', 'Kavling 7 x 22 m, siap bangun'], ['doc', 'Hak milik (SHM), zona kuning'], ['pin', '10 menit ke pusat Ubud']],

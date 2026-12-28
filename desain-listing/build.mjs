@@ -41,6 +41,7 @@ h1{grid-column:1/-1;font:400 74px/1 YS;letter-spacing:-.01em;color:#1b2422;displ
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .foto b{font:400 56px/1.2 YS}
 .tanda{position:absolute;left:36px;bottom:24px;background:#fff;color:var(--w);font-weight:750;font-size:29px;padding:10px 22px;border-radius:99px}
+.catatan{position:absolute;right:20px;bottom:20px;background:rgba(0,0,0,.6);color:#fff;font-size:24px;padding:6px 14px;border-radius:8px}
 .isi{padding:28px 32px 36px 36px}
 h2{font:400 48px/1.25 YS;white-space:nowrap}
 .harga{height:112px;margin:10px 0 22px;display:flex;flex-direction:column;justify-content:space-between}
@@ -53,7 +54,7 @@ h2{font:400 48px/1.25 YS;white-space:nowrap}
 svg{width:35px;height:35px;flex:none}
 `;
 const kotak = d => { const f = foto(d.id); return `<section class="kotak" style="--w:${d.warna};--m:${d.muda}">
-<div class="foto">${f ? `<img src="${f}" style="object-position:${d.fokus ?? 'center'}">` : `<b>Foto</b>${d.slot}`}${d.tanda ? `<div class="tanda">${d.tanda}</div>` : ''}</div>
+<div class="foto">${f ? `<img src="${f}" style="object-position:${d.fokus ?? 'center'}">` : `<b>Foto</b>${d.slot}`}${d.tanda ? `<div class="tanda">${d.tanda}</div>` : ''}${d.catatan ? `<div class="catatan">${d.catatan}</div>` : ''}</div>
 <div class="isi"><h2>${d.nama}</h2>
 <div class="harga ${d.harga.length < 2 ? 'satu' : ''}">${d.harga.map(([a, b]) => `<div><strong>${a}</strong>${b}</div>`).join('')}</div>
 <div class="info">${d.info.map(([i, t]) => `<div>${ic(i)}${t}</div>`).join('')}</div></div></section>`; };
