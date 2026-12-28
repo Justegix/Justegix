@@ -1,0 +1,43 @@
+// Isi tiap desain. Foto dibaca dari foto/<id>/1..4.(jpg|jpeg|png|webp); kalau belum ada, slotnya kosong.
+export default [
+  {
+    id: 'cemagi', warna: '#0B4F63', muda: '#DCECEF',
+    judul: 'Villa Tropis Cemagi', kode: 'SRCM-1V',
+    ket: 'Villa 2 lantai dengan pemandangan sawah dan laut, di sebelah Pantai Mengening.',
+    harga: [['Freehold (hak milik)', 'Rp4,3 miliar'], ['Leasehold (sewa 25 tahun)', 'Rp3,8 miliar']],
+    spek: [['bed', '2 kamar tidur'], ['pool', 'Kolam renang pribadi'], ['land', 'Tanah 167 m²'], ['house', 'Bangunan 180 m²'], ['road', 'Akses jalan 4,5 m'], ['bolt', 'Listrik 7.700 watt'], ['zone', 'Zona pink']],
+    dekat: [['Pantai Mengening, 100 m', '2 menit jalan kaki'], ['Pererenan', '5 menit']],
+    alamat: 'Jl. Umalalang, Cemagi, Badung',
+    slot: ['Tampak depan + kolam', 'Ruang tamu', 'Kamar tidur', 'Pemandangan sawah / laut'],
+  },
+  {
+    id: 'seminyak', warna: '#7A2348', muda: '#F5E1E8',
+    judul: 'Villa Seminyak', kode: '',
+    ket: 'Villa 3 kamar di lingkungan yang tenang, dekat toko, kafe, dan supermarket.',
+    harga: [['Leasehold (sewa 25 tahun)', 'Rp6 miliar']],
+    spek: [['bed', '3 kamar tidur'], ['bath', '3 kamar mandi'], ['pool', 'Kolam renang pribadi'], ['sofa', 'Ruang tamu terbuka luas'], ['kitchen', 'Dapur modern'], ['leaf', 'Taman yang indah'], ['land', 'Tanah 280 m²'], ['house', 'Bangunan 260 m²'], ['bolt', 'Listrik 5.500 watt']],
+    dekat: [['Pepito Supermarket', '3 menit'], ['Shishi Night Club', '5 menit'], ['Pantai Petitenget', '6 menit'], ['La Favela', '10 menit'], ['RS Garbamed', '11 menit'], ['Bandara', '30 menit']],
+    alamat: 'Jl. Cendrawasih 88x, Petitenget, Kerobokan Kelod',
+    slot: ['Kolam + taman', 'Ruang tamu terbuka', 'Kamar tidur', 'Dapur / kamar mandi'],
+  },
+  {
+    id: 'ubud', warna: '#1D5136', muda: '#DDEBDD',
+    judul: 'Villa Tropis Ubud', kode: 'SRUB-1V',
+    ket: 'Villa 2 lantai berkonsep baru: arsitektur modern dengan kehangatan tropis.',
+    harga: [['Freehold (hak milik), nego', 'Rp4 miliar'], ['Leasehold (sewa 25 tahun), nego', 'Rp3,5 miliar']],
+    spek: [['bed', '3 kamar tidur'], ['pool', 'Kolam renang pribadi'], ['land', 'Tanah 150 m²'], ['house', 'Bangunan 180 m²'], ['road', 'Akses jalan 6 m'], ['bolt', 'Listrik 7.700 watt']],
+    dekat: [['Pusat Ubud (kafe, galeri, studio yoga)', '10 menit'], ['Supermarket dan pusat belanja', 'beberapa menit']],
+    alamat: 'Jl. Kengetan, Singapadu Kaler, Ubud, Gianyar',
+    slot: ['Tampak depan + kolam', 'Ruang tamu', 'Kamar tidur', 'Detail lantai 2 / kamar mandi'],
+  },
+  {
+    id: 'silungan', warna: '#4F5A12', muda: '#EEEFC9',
+    judul: 'Tanah Kavling Silungan', kode: 'SRUB-KV01', tanda: 'Tinggal 1 blok',
+    ket: 'Tanah rata siap bangun di lingkungan villa, dekat pusat Ubud, dengan pemandangan sawah.',
+    harga: [['Harga tanah, nego', 'Rp650 juta per are']],
+    spek: [['land', 'Ukuran 7 x 22 m'], ['road', 'Akses jalan 6 m'], ['doc', 'Sertifikat Hak Milik'], ['zone', 'Zona kuning'], ['house', 'Untuk villa dan rumah'], ['leaf', 'Pemandangan sawah']],
+    dekat: [['Bali Hati International', '1 menit'], ['Fitness Plus Ubud', '5 menit'], ['RS Ari Canti', '7 menit'], ['Pusat Ubud', '10 menit'], ['Bali Zoo', '10 menit'], ['Tegenungan Waterfall', '10 menit'], ['Canggu', '40 menit'], ['Bandara', '1 jam']],
+    alamat: 'Jl. A.A. Gede Rai, Silungan, Mas, Ubud',
+    slot: ['Kavling dari depan', 'Pemandangan sawah', 'Akses jalan', 'Lingkungan sekitar'],
+  },
+];
