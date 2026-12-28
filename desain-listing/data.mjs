@@ -1,5 +1,5 @@
 // Satu gambar berisi 4 listing. Foto dibaca dari foto/<id>.(jpg|jpeg|png|webp); kalau belum ada, slotnya kosong.
-export const judul = 'Pilihan properti di Bali';
+export const judul = 'Seera Property Listing';
 export default [
   { id: 'cemagi', warna: '#0B4F63', muda: '#DCECEF', nama: 'Villa Cemagi',
     harga: [['Rp4,3 miliar', 'hak milik'], ['Rp3,8 miliar', 'sewa 25 tahun']],
