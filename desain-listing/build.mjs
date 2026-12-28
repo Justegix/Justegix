@@ -1,9 +1,9 @@
-// Jalankan: node desain-listing/build.mjs  -> hasil/<id>.png (1080x1920 @2x)
+// Jalankan: node desain-listing/build.mjs  -> hasil/listing.png (1080x1920 @2x)
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import data from './data.mjs';
+import data, { judul } from './data.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const dir = path.dirname(fileURLToPath(import.meta.url));
@@ -24,9 +24,9 @@ const I = {
   pin: '<path d="M12 21.500s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/>',
 };
 const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
-const foto = (id, n) => {
+const foto = id => {
   for (const e of ['jpg', 'jpeg', 'png', 'webp']) {
-    const f = path.join(dir, 'foto', id, `${n}.${e}`);
+    const f = path.join(dir, 'foto', `${id}.${e}`);
     if (fs.existsSync(f)) return uri(f, `image/${e === 'jpg' ? 'jpeg' : e}`);
   }
 };
@@ -34,49 +34,34 @@ const css = `
 @font-face{font-family:YS;src:url(${uri(path.join(dir, 'fonts/young-serif.woff2'), 'font/woff2')})}
 @font-face{font-family:AS;font-weight:100 900;src:url(${uri(path.join(dir, 'fonts/albert-sans.woff2'), 'font/woff2')})}
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1920px;display:flex;flex-direction:column;background:#fff;color:#1b2422;font:500 33px/1.25 AS;overflow:hidden}
-.grid{flex:1 1 0;min-height:0;display:grid;grid-template:1fr 1fr/1fr 1fr;gap:8px}
-.grid>*{width:100%;height:100%;min-height:0;object-fit:cover}
-.slot{background:var(--m);color:var(--w);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;font-size:30px}
-.slot b{font:400 64px/1.1 YS}
-.head{background:var(--w);color:#fff;padding:44px 64px 42px;position:relative}
-h1{font:400 80px/1.04 YS;letter-spacing:-.01em;white-space:nowrap}
-h1.pjg{font-size:76px}
-.ket{margin-top:16px;font-size:35px;line-height:1.32;max-width:900px;text-wrap:pretty}
-.tanda{position:absolute;right:64px;top:0;transform:translateY(-72%);background:#fff;color:var(--w);font-weight:750;font-size:36px;padding:14px 30px;border-radius:99px}
-.body{padding:36px 64px 48px;display:flex;flex-direction:column;gap:30px}
-.harga{display:grid;grid-template-columns:repeat(var(--n),1fr);column-gap:40px}
-.harga span{display:block;white-space:nowrap;font-size:29px;color:#46524f}
-.harga strong{display:block;font:750 64px/1.15 AS;letter-spacing:-.025em;color:var(--w);white-space:nowrap}
-.spek{display:grid;grid-template-columns:1fr 1fr;gap:15px 40px}
-.spek div{display:flex;align-items:center;gap:18px}
-svg{width:42px;height:42px;flex:none;color:var(--w)}
-.dekat{background:var(--m);border-radius:20px;padding:24px 30px;display:grid;grid-template-columns:1fr 1fr;gap:11px 48px;font-size:29px}
-.dekat.satu{grid-template-columns:1fr;font-size:32px}
-.dekat div{display:flex;justify-content:space-between;gap:14px}
-.dekat b{font-weight:750;white-space:nowrap}
-.alamat{display:flex;align-items:center;gap:16px;font-weight:650;font-size:32px}
-.alamat i{margin-left:auto;font:500 27px AS;color:#5b6663;white-space:nowrap}
+body{width:1080px;height:1920px;display:grid;grid-template:168px 1fr 1fr/1fr 1fr;gap:0 8px;background:#fff;color:#fff;font:500 28px/1.25 AS;overflow:hidden}
+h1{grid-column:1/-1;font:400 74px/1 YS;letter-spacing:-.01em;color:#1b2422;display:flex;align-items:center;padding:0 36px}
+.kotak{background:var(--w);display:flex;flex-direction:column;min-height:0;min-width:0}
+.foto{flex:1 1 0;min-height:0;position:relative;background:var(--m);color:var(--w);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto b{font:400 56px/1.2 YS}
+.tanda{position:absolute;left:36px;bottom:24px;background:#fff;color:var(--w);font-weight:750;font-size:29px;padding:10px 22px;border-radius:99px}
+.isi{padding:28px 32px 36px 36px}
+h2{font:400 48px/1.25 YS;white-space:nowrap}
+.harga{height:112px;margin:10px 0 22px;display:flex;flex-direction:column;justify-content:space-between}
+.harga div{display:flex;align-items:baseline;gap:12px;white-space:nowrap;font-size:27px}
+.harga strong{font-size:45px;line-height:1.15;font-weight:750;letter-spacing:-.025em}
+.harga.satu div{flex-direction:column;gap:2px}
+.harga.satu strong{font-size:64px;line-height:1.1}
+.info{display:grid;gap:11px}
+.info div{display:flex;align-items:center;gap:13px;white-space:nowrap}
+svg{width:35px;height:35px;flex:none}
 `;
-const html = d => `<!doctype html><html lang="id"><meta charset="utf-8"><style>${css}</style>
-<body style="--w:${d.warna};--m:${d.muda};--n:${d.harga.length}">
-<div class="grid">${d.slot.map((s, i) => { const f = foto(d.id, i + 1); return f ? `<img src="${f}" style="object-position:${d.fokus?.[i] ?? 'center'}">` : `<div class="slot"><b>Foto ${i + 1}</b>${s}</div>`; }).join('')}</div>
-<div class="head">${d.tanda ? `<div class="tanda">${d.tanda}</div>` : ''}<h1 class="${d.judul.length > 20 ? 'pjg' : ''}">${d.judul}</h1><p class="ket">${d.ket}</p></div>
-<div class="body">
-<div class="harga">${d.harga.map(([a, b]) => `<div><span>${a}</span><strong>${b}</strong></div>`).join('')}</div>
-<div class="spek">${d.spek.map(([i, t]) => `<div>${ic(i)}${t}</div>`).join('')}</div>
-<div class="dekat ${d.dekat.length < 4 ? 'satu' : ''}">${d.dekat.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
-<div class="alamat">${ic('pin')}${d.alamat}${d.kode ? `<i>Kode ${d.kode}</i>` : ''}</div>
-</div></body></html>`;
+const kotak = d => { const f = foto(d.id); return `<section class="kotak" style="--w:${d.warna};--m:${d.muda}">
+<div class="foto">${f ? `<img src="${f}" style="object-position:${d.fokus ?? 'center'}">` : `<b>Foto</b>${d.slot}`}${d.tanda ? `<div class="tanda">${d.tanda}</div>` : ''}</div>
+<div class="isi"><h2>${d.nama}</h2>
+<div class="harga ${d.harga.length < 2 ? 'satu' : ''}">${d.harga.map(([a, b]) => `<div><strong>${a}</strong>${b}</div>`).join('')}</div>
+<div class="info">${d.info.map(([i, t]) => `<div>${ic(i)}${t}</div>`).join('')}</div></div></section>`; };
+const html = `<!doctype html><html lang="id"><meta charset="utf-8"><style>${css}</style><body><h1>${judul}</h1>${data.map(kotak).join('')}</body></html>`;
+fs.mkdirSync(path.join(dir, 'hasil'), { recursive: true });
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 2 });
-for (const d of data) {
-  await p.setContent(html(d)); await p.evaluate(() => document.fonts.ready);
-  const info = await p.evaluate(() => {
-    const over = [...document.querySelectorAll('body *')].filter(e => e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== 'inline' && !e.closest('svg')).map(e => e.className || e.tagName);
-    return { grid: Math.round(document.querySelector('.grid').offsetHeight), bawah: Math.round(document.querySelector('.body').getBoundingClientRect().bottom), over };
-  });
-  await p.screenshot({ path: path.join(dir, 'hasil', `${d.id}.png`) });
-  console.log(d.id, JSON.stringify(info));
-}
+await p.setContent(html); await p.evaluate(() => document.fonts.ready);
+console.log(await p.evaluate(() => ({ foto: [...document.querySelectorAll('.foto')].map(e => e.offsetWidth + 'x' + e.offsetHeight), meluber: [...document.querySelectorAll('h1,h2,.harga,.harga div,.info div,.isi,.kotak')].filter(e => e.scrollWidth > e.clientWidth || e.scrollHeight > e.clientHeight + 2).map(e => e.textContent) })));
+await p.screenshot({ path: path.join(dir, 'hasil', 'listing.png') });
 await b.close();
