@@ -8,7 +8,7 @@ export default [
   { id: 'seminyak', warna: '#7A2348', muda: '#F5E1E8', nama: 'Villa Seminyak',
     harga: [['Rp6 miliar', 'sewa 25 tahun']],
     info: [['bed', '3 kamar tidur, kolam pribadi'], ['land', 'Tanah 280 m², bangunan 260 m²'], ['pin', '6 menit ke Pantai Petitenget']],
-    slot: 'Kolam + taman' },
+    fokus: '8% 50%', slot: 'Kolam + taman' },
   { id: 'ubud', warna: '#1D5136', muda: '#DDEBDD', nama: 'Villa Ubud', tanda: 'Bisa nego',
     harga: [['Rp4 miliar', 'hak milik'], ['Rp3,5 miliar', 'sewa 25 tahun']],
     info: [['bed', '3 kamar tidur, kolam pribadi'], ['land', 'Tanah 150 m², bangunan 180 m²'], ['pin', '10 menit ke pusat Ubud']],
