@@ -16,5 +16,5 @@ export default [
   { id: 'silungan', warna: '#4F5A12', muda: '#EEEFC9', nama: 'Tanah Silungan', tanda: 'Tinggal 1 blok',
     harga: [['Rp650 juta', 'per are, bisa nego']],
     info: [['land', 'Kavling 7 x 22 m, siap bangun'], ['doc', 'Hak milik (SHM), zona kuning'], ['pin', '10 menit ke pusat Ubud']],
-    slot: 'Kavling + sawah' },
+    fokus: '50% 35.8%', slot: 'Kavling + sawah' },
 ];
