@@ -4,7 +4,7 @@ export default [
   { id: 'cemagi', warna: '#0B4F63', muda: '#DCECEF', nama: 'Villa Cemagi',
     harga: [['Rp4,3 miliar', 'hak milik'], ['Rp3,8 miliar', 'sewa 25 tahun']],
     info: [['bed', '2 kamar tidur, kolam pribadi'], ['land', 'Tanah 167 m², bangunan 180 m²'], ['pin', '2 menit jalan kaki ke pantai']],
-    slot: 'Tampak depan + kolam' },
+    fokus: '28% 50%', slot: 'Tampak depan + kolam' },
   { id: 'seminyak', warna: '#7A2348', muda: '#F5E1E8', nama: 'Villa Seminyak',
     harga: [['Rp6 miliar', 'sewa 25 tahun']],
     info: [['bed', '3 kamar tidur, kolam pribadi'], ['land', 'Tanah 280 m², bangunan 260 m²'], ['pin', '6 menit ke Pantai Petitenget']],
